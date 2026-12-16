@@ -1,20 +1,28 @@
-// Almacenamiento en memoria (se reinicia al reiniciar el servidor)
-const catsStore = [
+const initialCats = [
   {
-    slug: 'Stinky-destructor',
-    name: 'Stinky',
+    slug: 'pelusa-el-destructor',
+    name: 'Pelusa',
     imageUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80',
-    bio: 'Especialista en explosivos.',
+    bio: 'Especialista en tirar vasos de la mesa a las 3 AM.',
     createdAt: new Date().toISOString(),
   },
   {
-    slug: 'Peepy-peenar-stealer',
-    name: 'Peepy',
+    slug: 'croqueta-siesta',
+    name: 'Croqueta',
     imageUrl: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600&q=80',
-    bio: 'Duerme 22 horas al día y las otras 2 las pasa robando Peenars',
+    bio: 'Duerme 22 horas al día y las otras 2 pide comida.',
     createdAt: new Date().toISOString(),
   },
 ];
+
+// Compartimos el array en globalThis para que el Route Handler (/api/cats)
+// y los Server Components (page.jsx) lean y escriban en la misma lista
+if (!globalThis.catsStore) {
+  globalThis.catsStore = [...initialCats];
+}
+
+const catsStore = globalThis.catsStore;
+
 
 export function generateSlug(name) {
   const base = name
