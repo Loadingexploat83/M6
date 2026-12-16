@@ -41,52 +41,58 @@ export default function CatForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4 text-zinc-100">
       {error && (
-        <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg">
+        <div className="p-3 bg-red-950/60 border border-red-800 text-red-300 text-sm rounded-lg">
           {error}
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Nombre del michi *</label>
+          <label className="block text-sm font-medium text-zinc-300 mb-1">
+            Nombre de la entidad *
+          </label>
           <input
             type="text"
             required
             placeholder="Ej: Bigotes"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm"
+            className="w-full bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder-zinc-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-1">URL de la foto *</label>
+          <label className="block text-sm font-medium text-zinc-300 mb-1">
+            URL de la foto *
+          </label>
           <input
             type="url"
             required
             placeholder="https://images.unsplash.com/..."
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
-            className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm"
+            className="w-full bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder-zinc-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition"
           />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">Biografía corta</label>
+        <label className="block text-sm font-medium text-zinc-300 mb-1">
+          Biografía corta
+        </label>
         <input
           type="text"
           placeholder="Su actividad favorita..."
           value={bio}
           onChange={(e) => setBio(e.target.value)}
-          className="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm"
+          className="w-full bg-zinc-900 border border-zinc-700 text-zinc-100 placeholder-zinc-500 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition"
         />
       </div>
       <button
         type="submit"
         disabled={loading}
-        className="bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white font-medium px-5 py-2.5 rounded-lg text-sm transition"
+        className="bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-zinc-950 font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer"
       >
-        {loading ? 'Subiendo...' : 'Publicar gatito 🐾'}
+        {loading ? 'Subiendo...' : 'Publicar gatete 🐾'}
       </button>
     </form>
   );

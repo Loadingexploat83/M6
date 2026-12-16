@@ -6,7 +6,7 @@ export async function GET() {
     const cats = await getAllCats();
     return NextResponse.json(cats, { status: 200 });
   } catch {
-    return NextResponse.json({ error: 'Error al obtener los gatitos' }, { status: 500 });
+    return NextResponse.json({ error: 'Error al obtener los gatetes' }, { status: 500 });
   }
 }
 

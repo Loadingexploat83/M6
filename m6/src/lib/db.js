@@ -1,17 +1,17 @@
 // Almacenamiento en memoria (se reinicia al reiniciar el servidor)
 const catsStore = [
   {
-    slug: 'pelusa-el-destructor',
-    name: 'Pelusa',
+    slug: 'Stinky-destructor',
+    name: 'Stinky',
     imageUrl: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&q=80',
-    bio: 'Especialista en tirar vasos de la mesa a las 3 AM.',
+    bio: 'Especialista en explosivos.',
     createdAt: new Date().toISOString(),
   },
   {
-    slug: 'croqueta-siesta',
-    name: 'Croqueta',
+    slug: 'Peepy-peenar-stealer',
+    name: 'Peepy',
     imageUrl: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600&q=80',
-    bio: 'Duerme 22 horas al día y las otras 2 pide comida.',
+    bio: 'Duerme 22 horas al día y las otras 2 las pasa robando Peenars',
     createdAt: new Date().toISOString(),
   },
 ];
